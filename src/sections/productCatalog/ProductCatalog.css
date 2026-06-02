@@ -642,3 +642,140 @@ html.dark .image-header {
   text-transform: uppercase;
   font-size: 12px;
 }
+
+/* Store Banner */
+.store-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #0094DE 0%, #204D74 100%);
+  color: white;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.store-banner-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.store-banner-link:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Product Badges */
+.product-image-container {
+  position: relative;
+}
+
+.product-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.product-badge.new {
+  background: #22c55e;
+  color: white;
+}
+
+.product-badge.featured {
+  background: #0094DE;
+  color: white;
+}
+
+.product-category-label {
+  font-size: 11px;
+  color: #0094DE;
+  font-weight: 500;
+  margin: 4px 0 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Buy Now Button */
+.product-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.product-actions .add-to-cart-btn {
+  flex: 1;
+}
+
+.buy-now-btn {
+  padding: 10px 14px;
+  background: #204D74;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.buy-now-btn:hover {
+  background: #163a5a;
+}
+
+.category-count {
+  float: right;
+  background: #e5e7eb;
+  color: #666;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.category-dropdown-item.active .category-count {
+  background: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+/* Dark mode store banner */
+html.dark .store-banner {
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  border: 1px solid #374151;
+}
+
+html.dark .store-banner-link {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html.dark .buy-now-btn {
+  background: #374151;
+  color: #f3f4f6;
+}
+
+html.dark .buy-now-btn:hover {
+  background: #4b5563;
+}
+
+html.dark .category-count {
+  background: #374151;
+  color: #9ca3af;
+}

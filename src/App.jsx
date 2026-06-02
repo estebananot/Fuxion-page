@@ -7,6 +7,7 @@ import ProtectedRoute from './routes/ProtectedRoute';
 import AdminRoute from './routes/AdminRoute';
 import Header from './components/layout/Header/Header';
 import Footer from './components/layout/Footer/Footer';
+import WhatsAppButton from './components/WhatsAppButton/WhatsAppButton';
 import Home from './pages/Home/Home';
 import ProductDetail from './pages/ProductDetail/ProductDetail';
 import Profile from './pages/Profile/Profile';
@@ -70,6 +71,7 @@ function App() {
                   </Routes>
                 </main>
                 <Footer />
+                <WhatsAppButton />
               </div>
             </Router>
           </ThemeProvider>

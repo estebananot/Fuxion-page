@@ -1,0 +1,55 @@
+name: 🔄 Actualizar productos desde iFuxion
+
+on:
+  schedule:
+    # Corre todos los días a las 6:00 AM (UTC-5, Colombia)
+    - cron: '0 11 * * *'  # 11:00 UTC = 6:00 AM Colombia
+  workflow_dispatch:  # Permite ejecutarlo manualmente desde GitHub
+  push:
+    branches: [master, main]
+    paths:
+      - 'scripts/update-product-mapping.mjs'
+
+jobs:
+  scrape:
+    name: Obtener datos de iFuxion
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout repositorio
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: ⚙️ Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: 📦 Instalar dependencias
+        run: npm ci
+
+      - name: 🌐 Instalar navegador Playwright
+        run: npx playwright install chromium --with-deps
+
+      - name: 🕷️ Ejecutar scraper de iFuxion
+        run: node scripts/update-product-mapping.mjs
+        env:
+          IUXION_USER: ${{ secrets.IUXION_USER }}
+          IUXION_PASS: ${{ secrets.IUXION_PASS }}
+          IUXION_WEB_ALIAS: ${{ secrets.IUXION_WEB_ALIAS || 'MAYERLYPARDO' }}
+          IUXION_HEADLESS: 'true'
+
+      - name: 📤 Commit y push si hay cambios
+        run: |
+          git config user.name "FuxionBot"
+          git config user.email "bot@fuxion-page.app"
+          git add src/data/imageMapping.js src/data/catalog.json
+          if git diff --cached --quiet; then
+            echo "✅ Sin cambios — no hay nuevas imágenes"
+          else
+            git commit -m "chore: actualizar mapping de imágenes desde iFuxion [skip ci]"
+            git push
+            echo "✅ Mapping actualizado y commiteado"
+          fi

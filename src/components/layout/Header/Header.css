@@ -29,7 +29,7 @@
   align-items: center;
 }
 .logo-image {
-  height: 200px;     /* ajusta tamaño */
+  height: 44px;
   width: auto;
   display: block;
 }
@@ -49,9 +49,8 @@
 .nav-desktop {
   display: flex;
   gap: 2.5rem;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  flex: 1;
+  justify-content: center;
 }
 
 .nav-link {

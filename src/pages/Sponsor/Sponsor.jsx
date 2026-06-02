@@ -1,26 +1,27 @@
 import { Mail, Phone, MessageCircle, Instagram, Facebook } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import FUXION_CONFIG from '../../config/fuxion';
 import './Sponsor.css';
 
 const Sponsor = () => {
   const { t } = useLanguage();
   
   const sponsorInfo = {
-    name: "MAYERLY PARDO",
-    title: "Empresaria Fuxion",
+    name: FUXION_CONFIG.distributor.name,
+    title: FUXION_CONFIG.distributor.title,
     image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop&crop=face",
     about: t.sponsorAboutText,
     
     contact: {
-      email: "mayerly.pardo@fuxion.com",
-      phone: "+57 300 123 4567",
-      whatsapp: "+57 300 123 4567"
+      email: FUXION_CONFIG.distributor.email || "mayerly.pardo@fuxion.com",
+      phone: FUXION_CONFIG.distributor.phone,
+      whatsapp: FUXION_CONFIG.distributor.phone
     },
     
     social: [
       { platform: "Instagram", icon: <Instagram />, url: "https://instagram.com", handle: "@mayerly.fuxion" },
       { platform: "Facebook", icon: <Facebook />, url: "https://facebook.com", handle: "Mayerly Pardo" },
-      { platform: "WhatsApp", icon: <MessageCircle />, url: "https://wa.me/573001234567", handle: t.sponsorWhatsApp }
+      { platform: "WhatsApp", icon: <MessageCircle />, url: `https://wa.me/${FUXION_CONFIG.distributor.phone?.replace(/[^0-9]/g, '')}`, handle: t.sponsorWhatsApp }
     ]
   };
 
@@ -65,7 +66,7 @@ const Sponsor = () => {
                 <span>{sponsorInfo.contact.phone}</span>
               </a>
               
-              <a href={`https://wa.me/573001234567`} target="_blank" rel="noopener noreferrer" className="contact-method whatsapp">
+              <a href={`https://wa.me/${FUXION_CONFIG.distributor.phone?.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" className="contact-method whatsapp">
                 <MessageCircle size={20} />
                 <span>{sponsorInfo.contact.whatsapp}</span>
               </a>

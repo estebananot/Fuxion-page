@@ -1,7 +1,13 @@
+import Hero from '../../sections/hero/Hero';
 import ProductCatalog from '../../sections/productCatalog/ProductCatalog';
 
 const Home = () => {
-  return <ProductCatalog />;
+  return (
+    <>
+      <Hero />
+      <ProductCatalog />
+    </>
+  );
 };
 
 export default Home;
