@@ -42,6 +42,8 @@ jobs:
           IUXION_HEADLESS: 'true'
 
       - name: 📤 Commit y push si hay cambios
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "FuxionBot"
           git config user.email "bot@fuxion-page.app"
@@ -50,6 +52,7 @@ jobs:
             echo "✅ Sin cambios — no hay nuevas imágenes"
           else
             git commit -m "chore: actualizar mapping de imágenes desde iFuxion [skip ci]"
+            git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}"
             git push
             echo "✅ Mapping actualizado y commiteado"
           fi
